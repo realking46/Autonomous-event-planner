@@ -36,7 +36,9 @@ jobs:
       - name: Log in to ACR
         # ACR_LOGIN_SERVER may be in the form "myacr.azurecr.io" — az acr login
         # needs just the registry name, so we strip the domain suffix.
-        run: az acr login --name "${{ secrets.ACR_LOGIN_SERVER }%%.*}"
+        env:
+          ACR_SERVER: ${{ secrets.ACR_LOGIN_SERVER }}
+        run: az acr login --name "${ACR_SERVER%%.*}"
 
       - name: Set image tag
         id: tag
