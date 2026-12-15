@@ -1,5 +1,7 @@
 # Intelligent AI Event Planner
 
+**Live demo:** https://frontend.bravedesert-f380eb5e.centralindia.azurecontainerapps.io (deployed on Azure Container Apps)
+
 An autonomous multi-agent system that plans conferences, festivals, and sporting events end-to-end. Given an event brief, the system dispatches specialist AI agents in parallel and combines their outputs into a complete plan covering venues, pricing, sponsors, speakers, exhibitors, and community distribution.
 
 ---
