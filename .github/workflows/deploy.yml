@@ -199,20 +199,7 @@ jobs:
       - name: Set shared env var string
         id: shared-env
         run: |
-          echo "VARS=AZURE_OPENAI_ENDPOINT=https://manhattan-openai-ns46.openai.azure.com/ \
-          AZURE_OPENAI_API_KEY=secretref:aoai-key \
-          AZURE_OPENAI_API_VERSION=2024-02-15-preview \
-          AZURE_OPENAI_DEPLOYMENT=gpt-4.1-mini \
-          AZURE_OPENAI_EMBEDDING_DEPLOYMENT=text-embedding-3-large \
-            MCP_SERVER_URL=http://mcp-server/sse \
-            REGISTRY_URL=http://registry \
-            VENUE_URL=http://venue-agent \
-            PRICING_URL=http://pricing-agent \
-            SPONSOR_URL=http://sponsor-agent \
-            SPEAKER_URL=http://speaker-agent \
-            EXHIBITOR_URL=http://exhibitor-agent \
-            COMMUNITY_URL=http://community-agent \
-            EVENTOPS_URL=http://eventops-agent" >> "$GITHUB_OUTPUT"
+          echo "VARS=AZURE_OPENAI_ENDPOINT=https://manhattan-openai-ns46.openai.azure.com/" >> "$GITHUB_OUTPUT"
 
       - name: Deploy mcp-server
         run: |
