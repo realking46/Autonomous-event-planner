@@ -1,6 +1,7 @@
 import json
 import asyncio
 import re
+import os
 import httpx
 from contextlib import asynccontextmanager
 from openai import AsyncAzureOpenAI, RateLimitError
@@ -320,6 +321,7 @@ class BaseConferenceAgent(A2AServer):
         # Register with the agent registry (retry until the registry is ready)
         hostname = _agent_hostname(self.card.name)
         agent_url = f"http://{hostname}:{self.port}"
+        agent_url = os.environ.get("AGENT_PUBLIC_URL", agent_url)
         card_data = self.card.model_dump()
         for attempt in range(MAX_STARTUP_RETRIES):
             try:
